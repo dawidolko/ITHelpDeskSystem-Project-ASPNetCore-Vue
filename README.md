@@ -4,7 +4,7 @@
 
 # ITHelpDeskSystem-Project-ASPNetCore-Vue
 
-> 🚀 **Modern IT Help Desk Ticketing System** - Enterprise-grade support platform with an ASP.NET Core REST API, a Vue 3 SPA, and advanced ticket management
+> **Modern IT Help Desk Ticketing System** - Enterprise-grade support platform with an ASP.NET Core REST API, a Vue 3 SPA, and advanced ticket management
 
 **IT Help Desk System** manages technical support requests inside an organisation: an **ASP.NET Core 9.0** REST API behind a **Vue 3 + TypeScript** single-page application, covering the ticket lifecycle, role-based access, search and filtering.
 
@@ -19,72 +19,68 @@ The platform's centrepiece is its **SFWP** (Sort, Filter, Search, Pagination) qu
 
 📖 [Full project documentation](docs/README.md) • 🎨 [Tailwind classes guide](docs/TAILWIND_CLASSES_GUIDE.md) • 🔌 [Swagger UI](http://localhost:5000/swagger)
 
-**[Video](https://youtu.be/CjPaI4beypc)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started)
+**[Video](https://youtu.be/CjPaI4beypc)** · [Screenshots](#screenshots) · [Getting started](#getting-started)
 
----
+## Features
 
-## 🎯 Key Features
+### Ticket Management
 
-### 🎫 Ticket Management
+- **Full CRUD Operations**: create, read, update and delete tickets
+- **Assignment System**: assign tickets to technicians
+- **Seven Ticket Statuses**: New, Open, InProgress, OnHold, Resolved, Closed, Reopened
+- **Four Priority Levels with SLA**: Low (7 days), Medium (3 days), High (24 h), Critical (4 h)
+- **Seven Categories**: Hardware, Software, Network, Account, Email, Printer, Other
+- **Due Date Management**: with automatic overdue detection
+- **View Count Tracking**: tickets can be sorted by popularity
 
-- 🔁 **Full CRUD Operations** — create, read, update and delete tickets
-- 👷 **Assignment System** — assign tickets to technicians
-- 📍 **Seven Ticket Statuses** — New, Open, InProgress, OnHold, Resolved, Closed, Reopened
-- 🔥 **Four Priority Levels with SLA** — Low (7 days), Medium (3 days), High (24 h), Critical (4 h)
-- 🗂️ **Seven Categories** — Hardware, Software, Network, Account, Email, Printer, Other
-- ⏰ **Due Date Management** — with automatic overdue detection
-- 👁️ **View Count Tracking** — tickets can be sorted by popularity
-
-### 🔍 Advanced Search & Filtering (SFWP)
+### Advanced Search & Filtering (SFWP)
 
 SFWP is the system's signature capability: every ticket listing request accepts one strongly-typed, server-validated `TicketQueryParameters` object that combines **S**orting, **F**iltering, **S**earching and **P**agination in a single query, returning a `PagedResult<TicketDto>` envelope.
 
-- 🔎 **Full-Text Search** — across ticket title, description and user names (max 200 characters)
-- 🎚️ **Multi-Criteria Filtering** — status, priority, category, assigned technician (`assignedToId`), creator (`createdById`) and overdue flag
-- ↕️ **Flexible Sorting** — by `id`, `title`, `status`, `priority`, `category`, `createdAt`, `updatedAt` or `viewcount`, ascending or descending
-- 📄 **Smart Pagination** — `page` (min 1) and `pageSize` (1-100, default 10), with total pages and total count returned
-- 🛡️ **Validated Input** — range and regular-expression attributes reject invalid parameters with `400 Bad Request`
+- **Full-Text Search**: across ticket title, description and user names (max 200 characters)
+- **Multi-Criteria Filtering**: status, priority, category, assigned technician (`assignedToId`), creator (`createdById`) and overdue flag
+- **Flexible Sorting**: by `id`, `title`, `status`, `priority`, `category`, `createdAt`, `updatedAt` or `viewcount`, ascending or descending
+- **Smart Pagination**: `page` (min 1) and `pageSize` (1-100, default 10), with total pages and total count returned
+- **Validated Input**: range and regular-expression attributes reject invalid parameters with `400 Bad Request`
 
-### 🔐 Authentication & Authorization
+### Authentication & Authorization
 
-- 🔑 **JWT-Based Authentication** with configurable issuer, audience and expiry
-- 🧑‍⚖️ **Role-Based Access Control (RBAC)**
-  - **User** — creates tickets, sees only their own tickets, adds public comments
-  - **Technician** — sees all tickets, updates status, adds internal notes
-  - **Admin** — full access, user management, role changes, ticket deletion
-- 📝 **Public Registration** — new accounts get the User role by default
-- 🔒 **Secure Password Hashing** with BCrypt
+- **JWT-Based Authentication** with configurable issuer, audience and expiry
+- **Role-Based Access Control (RBAC)**
+  - **User**: creates tickets, sees only their own tickets, adds public comments
+  - **Technician**: sees all tickets, updates status, adds internal notes
+  - **Admin**: full access, user management, role changes, ticket deletion
+- **Public Registration**: new accounts get the User role by default
+- **Secure Password Hashing** with BCrypt
 
-### 👥 User Management
+### User Management
 
-- 👤 **User Profiles** with department assignment
-- 🛠️ **Admin Panel** for creating, editing and deleting users
-- 🔄 **Role Management** — change user roles (Admin only)
-- 📇 **Technician Directory** — dedicated endpoint for assignment dropdowns
+- **User Profiles** with department assignment
+- **Admin Panel** for creating, editing and deleting users
+- **Role Management**: change user roles (Admin only)
+- **Technician Directory**: dedicated endpoint for assignment dropdowns
 
-### 💬 Comment System
+### Comment System
 
-- 🌐 **Public Comments** — visible to everyone involved in the ticket
-- 🔏 **Internal Notes** — restricted to Technicians and Admins
-- 🕰️ **Chronological Timeline** of all interactions on a ticket
+- **Public Comments**: visible to everyone involved in the ticket
+- **Internal Notes**: restricted to Technicians and Admins
+- **Chronological Timeline** of all interactions on a ticket
 
-### 📊 Dashboard & Statistics
+### Dashboard & Statistics
 
-- 📈 **Key Metrics** — total tickets plus open, in-progress, resolved and closed counts
-- 🥧 **Distribution Views** — tickets broken down by priority and category
-- ⚡ **Live Updates** — statistics served from a dedicated `/api/tickets/statistics` endpoint
+- **Key Metrics**: total tickets plus open, in-progress, resolved and closed counts
+- **Distribution Views**: tickets broken down by priority and category
+- **Live Updates**: statistics served from a dedicated `/api/tickets/statistics` endpoint
 
-### 🎨 Modern User Interface & Tooling
+### Modern User Interface & Tooling
 
-- 📱 **Responsive Design** with TailwindCSS, mobile-first
-- 🧭 **Intuitive Navigation** with Vue Router and a Pinia-backed auth store
-- ⚡ **Hot Module Replacement** via Vite for instant frontend feedback
-- 📚 **Swagger / OpenAPI** with enum schema filters and rich annotations
-- ❤️ **Health Endpoint** — `/api/health` for container health checks
+- **Responsive Design** with TailwindCSS, mobile-first
+- **Intuitive Navigation** with Vue Router and a Pinia-backed auth store
+- **Hot Module Replacement** via Vite for instant frontend feedback
+- **Swagger / OpenAPI** with enum schema filters and rich annotations
+- **Health Endpoint**: `/api/health` for container health checks
 
----
-
-## 🖼️ Screenshots
+## Screenshots
 
 | Dashboard — live statistics | All tickets — SFWP in action |
 |---|---|
@@ -100,9 +96,7 @@ SFWP is the system's signature capability: every ticket listing request accepts 
 
 > Captured from the running Docker stack with the bundled seed data (20 tickets across the full status and priority range, plus admin, technician and user accounts).
 
----
-
-## 🏗️ Architecture
+## Architecture
 
 ### Application Layer
 
@@ -112,9 +106,7 @@ SFWP is the system's signature capability: every ticket listing request accepts 
 
 ![Application Architecture](docs/diagrams/architecture.svg)
 
----
-
-## 🧩 Modules / Services
+## Modules / Services
 
 | Service | Description | Stack |
 |---|---|---|
@@ -122,46 +114,40 @@ SFWP is the system's signature capability: every ticket listing request accepts 
 | `ithelpdesk-backend` | REST API, JWT auth, SFWP query layer, statistics, Swagger | ASP.NET Core 9.0, EF Core 8, Pomelo MySQL |
 | `ithelpdesk-mysql` | Relational store, health-checked before the backend starts | MySQL 8.0 |
 
----
-
-## 🎬 Demo
+## Demo
 
 [![Watch the demo on YouTube](https://img.youtube.com/vi/CjPaI4beypc/hqdefault.jpg)](https://youtu.be/CjPaI4beypc)
 
----
-
-## 🛠️ Technology Stack
+## Technology Stack
 
 ### Frontend
 
-- **Vue 3.3** — progressive JavaScript framework with the composition API
-- **TypeScript 5** — type-safe application code
-- **Pinia 2** — state management (auth, tickets, users stores)
-- **Vue Router 4** — client-side routing
-- **Axios** — HTTP client with a shared API instance
-- **@unhead/vue** — document head and metadata management
+- **Vue 3.3**: progressive JavaScript framework with the composition API
+- **TypeScript 5**: type-safe application code
+- **Pinia 2**: state management (auth, tickets, users stores)
+- **Vue Router 4**: client-side routing
+- **Axios**: HTTP client with a shared API instance
+- **@unhead/vue**: document head and metadata management
 - **TailwindCSS 3** + **PostCSS** + **Autoprefixer** — utility-first styling
 - **Vite 4** + **vue-tsc** — build tooling and type-checked builds
 
 ### Backend
 
-- **ASP.NET Core 9.0** — modern web framework
-- **Entity Framework Core 8.0** — ORM for database access
-- **Pomelo.EntityFrameworkCore.MySql 8** — MySQL provider
-- **Microsoft.AspNetCore.Authentication.JwtBearer 9** — JWT bearer authentication
-- **BCrypt.Net-Next** — password hashing
+- **ASP.NET Core 9.0**: modern web framework
+- **Entity Framework Core 8.0**: ORM for database access
+- **Pomelo.EntityFrameworkCore.MySql 8**: MySQL provider
+- **Microsoft.AspNetCore.Authentication.JwtBearer 9**: JWT bearer authentication
+- **BCrypt.Net-Next**: password hashing
 - **Swashbuckle.AspNetCore 7** (+ Annotations) — Swagger / OpenAPI documentation
 
 ### Infrastructure
 
-- **MySQL 8.0** — relational database with a Docker healthcheck
+- **MySQL 8.0**: relational database with a Docker healthcheck
 - **Docker** & **Docker Compose** — full-stack orchestration
-- **Nginx** — static asset serving for the SPA
-- **EF Core Migrations** — schema versioning, applied automatically in the container entrypoint
+- **Nginx**: static asset serving for the SPA
+- **EF Core Migrations**: schema versioning, applied automatically in the container entrypoint
 
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -210,7 +196,7 @@ npm install
 
 ### 3. Run
 
-#### 🐳 Docker Deployment (Recommended)
+#### Docker Deployment (Recommended)
 
 The easiest way to run the entire stack — database, backend and frontend — is Docker Compose:
 
@@ -221,15 +207,15 @@ docker compose up -d
 
 **Access the application:**
 
-- **Frontend** — [http://localhost:8080](http://localhost:8080)
-- **Backend API** — [http://localhost:5001](http://localhost:5001)
-- **Swagger UI** — [http://localhost:5001/swagger](http://localhost:5001/swagger)
+- **Frontend**: [http://localhost:8080](http://localhost:8080)
+- **Backend API**: [http://localhost:5001](http://localhost:5001)
+- **Swagger UI**: [http://localhost:5001/swagger](http://localhost:5001/swagger)
 
 Docker gives you a one-command setup with no manual installation, an isolated environment, automatic database migrations on backend startup, pre-configured service networking, health checks on all three services, and easy cleanup and restart. Ports and credentials are overridable through environment variables (`FRONTEND_PORT`, `BACKEND_PORT`, `MYSQL_PORT`, `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `JWT_KEY`, `JWT_ISSUER`, `JWT_AUDIENCE`, `VITE_API_URL`).
 
 **📚 Full Docker documentation and troubleshooting guide:** [.tools/docker/README.md](.tools/docker/README.md)
 
-#### 🖥️ Local Development
+#### Local Development
 
 Startup scripts are provided for both halves of the stack:
 
@@ -260,13 +246,11 @@ npm run dev
 
 **Access URLs:**
 
-- **Frontend (SPA)** — [http://localhost:5173](http://localhost:5173)
-- **Backend API** — [http://localhost:5000](http://localhost:5000)
-- **Swagger UI** — [http://localhost:5000/swagger](http://localhost:5000/swagger)
+- **Frontend (SPA)**: [http://localhost:5173](http://localhost:5173)
+- **Backend API**: [http://localhost:5000](http://localhost:5000)
+- **Swagger UI**: [http://localhost:5000/swagger](http://localhost:5000/swagger)
 
----
-
-## 🔧 Configuration
+## Configuration
 
 ### 1. Database Setup
 
@@ -314,9 +298,7 @@ policy.WithOrigins(
 );
 ```
 
----
-
-## 💻 Development
+## Development
 
 ### Backend Commands
 
@@ -358,9 +340,7 @@ curl -X POST http://localhost:5000/api/auth/login \
   -d '{"email":"admin@firma.pl","password":"Admin123!"}'
 ```
 
----
-
-## 🔌 API Overview
+## API Overview
 
 ### Authentication Endpoints (Public)
 
@@ -415,9 +395,7 @@ curl -X POST http://localhost:5000/api/auth/login \
 | `sortBy` | id, title, status, priority, category, createdAt, updatedAt, viewcount | `CreatedAt` |
 | `sortOrder` | asc, desc | `desc` |
 
----
-
-## 📊 Sample Data
+## Sample Data
 
 `DbSeeder` populates the database on first startup:
 
@@ -446,9 +424,7 @@ _Additional accounts are also seeded: `admin2@firma.pl`, `tech2@firma.pl`-`tech4
 - Generated across the first 15 tickets, mixing public comments and internal notes
 - Chronologically ordered to demonstrate the ticket timeline
 
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 ITHelpDeskSystem-Project-ASPNetCore-Vue/
@@ -525,9 +501,7 @@ ITHelpDeskSystem-Project-ASPNetCore-Vue/
 └── 📖 README.md                         # Project documentation
 ```
 
----
-
-## 🧰 Troubleshooting
+## Troubleshooting
 
 ### Backend Issues
 
@@ -586,35 +560,31 @@ dotnet ef migrations add InitialCreate
 dotnet ef database update
 ```
 
----
-
-## 🤝 Contributing
+## Contributing
 
 Contributions are highly welcomed! Here's how you can help:
 
-- 🐛 **Report bugs** — found an issue? Let us know!
-- 💡 **Suggest improvements** — have ideas for better features?
-- 🔧 **Submit pull requests** — share your enhancements and solutions
-- 📖 **Improve documentation** — help make the project clearer
+- **Report bugs**: found an issue? Let us know!
+- **Suggest improvements**: have ideas for better features?
+- **Submit pull requests**: share your enhancements and solutions
+- **Improve documentation**: help make the project clearer
 
 Feel free to open issues or reach out through GitHub for any questions or suggestions.
 
----
-
-## ♿ Accessibility
+## Accessibility
 
 An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
 
----
+## Support
 
-## 📄 License
+If IT Help Desk was useful to you, you can support further work through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko).
 
-This project is open source and available under the [MIT License](LICENSE).
+## License
 
----
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl).
 
-## 👨‍💻 Author
+## Author
 
-**Dawid Olko** · Fullstack / AI Developer
+**Dawid Olko**, Fullstack / AI Developer
 
-[Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
+[Website](https://dawidolko.pl) · [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
