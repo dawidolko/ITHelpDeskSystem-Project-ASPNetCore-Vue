@@ -289,8 +289,7 @@ Edit `backend/appsettings.json`:
   "Jwt": {
     "Key": "your-secret-key-min-32-characters",
     "Issuer": "HelpDeskAPI",
-    "Audience": "HelpDeskClient",
-    "ExpiryMinutes": 60
+    "Audience": "HelpDeskClient"
   }
 }
 ```
