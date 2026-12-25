@@ -4,6 +4,8 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+- Shared links have a new picture: the page itself above a band with the logo, the name and the address.
+
 ## 1.1 (2026-12-07)
 
 The help desk gets a production stack served from one domain, the shared accessibility panel and patched frontend dependencies.
