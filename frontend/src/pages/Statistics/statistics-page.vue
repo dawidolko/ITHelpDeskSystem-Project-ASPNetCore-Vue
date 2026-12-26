@@ -67,16 +67,13 @@ const getCategoryIcon = (category: string): string => {
           </p>
         </div>
 
-        <!-- Loading State -->
         <div v-if="loading" class="py-20 text-center">
           <div
             class="inline-block h-12 w-12 animate-spin rounded-full border-4 border-solid border-k-main border-r-transparent"></div>
           <p class="mt-4 text-lg text-zinc-400">Loading statistics...</p>
         </div>
 
-        <!-- Statistics Content -->
         <div v-else-if="stats" class="space-y-12">
-          <!-- Overview Cards -->
           <div>
             <h2 class="mb-6 text-3xl font-bold">
               Overview <span class="text-k-main">Metrics</span>
@@ -132,7 +129,6 @@ const getCategoryIcon = (category: string): string => {
             </div>
           </div>
 
-          <!-- Critical Metrics -->
           <div>
             <h2 class="mb-6 text-3xl font-bold">
               Critical <span class="text-k-main">Indicators</span>
@@ -183,7 +179,6 @@ const getCategoryIcon = (category: string): string => {
             </div>
           </div>
 
-          <!-- By Priority -->
           <div>
             <h2 class="mb-6 text-3xl font-bold">
               By <span class="text-k-main">Priority</span>
@@ -221,7 +216,6 @@ const getCategoryIcon = (category: string): string => {
             </div>
           </div>
 
-          <!-- By Category -->
           <div>
             <h2 class="mb-6 text-3xl font-bold">
               By <span class="text-k-main">Category</span>
@@ -255,7 +249,6 @@ const getCategoryIcon = (category: string): string => {
             </div>
           </div>
 
-          <!-- Status Breakdown -->
           <div>
             <h2 class="mb-6 text-3xl font-bold">
               Status <span class="text-k-main">Breakdown</span>
@@ -299,7 +292,6 @@ const getCategoryIcon = (category: string): string => {
             </div>
           </div>
 
-          <!-- Performance Summary -->
           <div class="rounded-lg border border-k-main bg-zinc-900 p-8">
             <h2 class="mb-6 text-3xl font-bold text-k-main">
               📈 Performance Summary

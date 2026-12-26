@@ -112,21 +112,18 @@ const goBack = () => {
 
     <section class="flex w-full items-center justify-center py-16">
       <div class="w-4/5 max-w-5xl md:w-11/12 lg:w-4/5">
-        <!-- Back Button -->
         <button
           @click="goBack"
           class="mb-6 flex items-center gap-2 font-semibold uppercase tracking-wide text-zinc-400 transition duration-300 hover:text-k-main">
           ← Back to Tickets
         </button>
 
-        <!-- Loading State -->
         <div v-if="loading && !ticket" class="py-20 text-center">
           <div
             class="inline-block h-12 w-12 animate-spin rounded-full border-4 border-solid border-k-main border-r-transparent"></div>
           <p class="mt-4 text-lg text-zinc-400">Loading ticket...</p>
         </div>
 
-        <!-- Ticket Details -->
         <div v-else-if="ticket" class="space-y-6">
           <!-- Header -->
           <div class="rounded-lg border border-zinc-800 bg-zinc-900 p-8">
@@ -186,7 +183,6 @@ const goBack = () => {
                 </div>
               </div>
 
-              <!-- Action Buttons -->
               <div class="flex gap-2">
                 <button
                   v-if="!isEditing"
@@ -215,7 +211,6 @@ const goBack = () => {
               </div>
             </div>
 
-            <!-- Metadata Grid -->
             <div
               class="grid gap-6 border-t border-zinc-800 pt-6 md:grid-cols-2">
               <div>
@@ -320,7 +315,6 @@ const goBack = () => {
               class="w-full rounded-lg border border-zinc-700 bg-black px-4 py-2 text-white"></textarea>
           </div>
 
-          <!-- Resolution Notes -->
           <div
             v-if="ticket.resolutionNotes || isEditing"
             class="rounded-lg border border-green-800 bg-green-950 bg-opacity-20 p-8">
@@ -340,13 +334,11 @@ const goBack = () => {
               class="w-full rounded-lg border border-zinc-700 bg-black px-4 py-2 text-white"></textarea>
           </div>
 
-          <!-- Comments Section -->
           <div class="rounded-lg border border-zinc-800 bg-zinc-900 p-8">
             <h2 class="mb-6 text-2xl font-bold">
               Comments ({{ ticket.comments.length }})
             </h2>
 
-            <!-- Add Comment Form -->
             <div class="mb-8 rounded-lg border border-zinc-700 bg-black p-6">
               <textarea
                 v-model="newComment"
@@ -370,7 +362,6 @@ const goBack = () => {
               </div>
             </div>
 
-            <!-- Comments List -->
             <div
               v-if="ticket.comments.length === 0"
               class="text-center text-zinc-500">
@@ -411,7 +402,6 @@ const goBack = () => {
           </div>
         </div>
 
-        <!-- Error State -->
         <div v-else class="py-20 text-center">
           <p class="text-xl text-red-500">Ticket not found</p>
           <button

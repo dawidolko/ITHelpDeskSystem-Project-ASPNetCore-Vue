@@ -52,7 +52,6 @@ const formatDate = (date: string): string => {
   <div class="min-h-screen w-screen bg-black text-white">
     <NavigationGlobal color="black" />
 
-    <!-- Hero Section -->
     <section class="flex w-full items-center justify-center py-20">
       <div class="w-4/5 max-w-6xl md:w-11/12 lg:w-4/5">
         <div class="text-center">
@@ -79,7 +78,6 @@ const formatDate = (date: string): string => {
       </div>
     </section>
 
-    <!-- Statistics Section -->
     <section
       v-if="stats"
       class="flex w-full items-center justify-center bg-zinc-900 py-16">
@@ -88,7 +86,6 @@ const formatDate = (date: string): string => {
           Dashboard <span class="text-k-main">Statistics</span>
         </h2>
 
-        <!-- Main Stats Grid -->
         <div class="mb-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           <div
             class="rounded-lg border border-zinc-800 bg-black p-6 transition duration-300 hover:border-k-main">
@@ -128,7 +125,6 @@ const formatDate = (date: string): string => {
           </div>
         </div>
 
-        <!-- Additional Stats -->
         <div class="grid gap-6 md:grid-cols-3">
           <div
             class="rounded-lg border border-zinc-800 bg-black p-6 transition duration-300 hover:border-red-500">
@@ -161,7 +157,6 @@ const formatDate = (date: string): string => {
       </div>
     </section>
 
-    <!-- Recent Tickets Section -->
     <section class="flex w-full items-center justify-center py-16">
       <div class="w-4/5 max-w-6xl md:w-11/12 lg:w-4/5">
         <div class="mb-8 flex items-center justify-between">
@@ -216,7 +211,6 @@ const formatDate = (date: string): string => {
       </div>
     </section>
 
-    <!-- Quick Actions -->
     <section class="flex w-full items-center justify-center bg-zinc-900 py-16">
       <div class="w-4/5 max-w-6xl md:w-11/12 lg:w-4/5">
         <h2 class="mb-10 text-3xl font-bold tracking-tight md:text-4xl">

@@ -142,7 +142,6 @@ const getSortIcon = (field: string): string => {
           </p>
         </div>
 
-        <!-- Search Bar -->
         <div class="mb-6">
           <SearchInput
             v-model="searchQuery"
@@ -156,7 +155,6 @@ const getSortIcon = (field: string): string => {
             Filters & Sorting
           </h2>
           <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-            <!-- Status Filter -->
             <div>
               <label class="mb-2 block text-sm font-semibold text-zinc-400"
                 >Status</label
@@ -175,7 +173,6 @@ const getSortIcon = (field: string): string => {
               </select>
             </div>
 
-            <!-- Priority Filter -->
             <div>
               <label class="mb-2 block text-sm font-semibold text-zinc-400"
                 >Priority</label
@@ -194,7 +191,6 @@ const getSortIcon = (field: string): string => {
               </select>
             </div>
 
-            <!-- Category Filter -->
             <div>
               <label class="mb-2 block text-sm font-semibold text-zinc-400"
                 >Category</label
@@ -213,7 +209,6 @@ const getSortIcon = (field: string): string => {
               </select>
             </div>
 
-            <!-- Assignee Filter -->
             <div>
               <label class="mb-2 block text-sm font-semibold text-zinc-400"
                 >Assigned To</label
@@ -232,7 +227,6 @@ const getSortIcon = (field: string): string => {
               </select>
             </div>
 
-            <!-- Overdue Filter -->
             <div>
               <label class="mb-2 block text-sm font-semibold text-zinc-400"
                 >Show Only</label
@@ -268,14 +262,12 @@ const getSortIcon = (field: string): string => {
           </div>
         </div>
 
-        <!-- Loading State -->
         <div v-if="loading" class="py-20 text-center">
           <div
             class="inline-block h-12 w-12 animate-spin rounded-full border-4 border-solid border-k-main border-r-transparent"></div>
           <p class="mt-4 text-lg text-zinc-400">Loading tickets...</p>
         </div>
 
-        <!-- Tickets List -->
         <div v-else-if="tickets.length === 0" class="py-20 text-center">
           <p class="text-xl text-zinc-400">
             No tickets found with current filters.
@@ -287,7 +279,6 @@ const getSortIcon = (field: string): string => {
           </button>
         </div>
 
-        <!-- Desktop Table View -->
         <div
           v-else
           class="hidden overflow-hidden rounded-lg border border-zinc-800 lg:block">
@@ -369,7 +360,6 @@ const getSortIcon = (field: string): string => {
           </table>
         </div>
 
-        <!-- Mobile Card View -->
         <div v-if="!loading && tickets.length > 0" class="space-y-4 lg:hidden">
           <div
             v-for="ticket in tickets"

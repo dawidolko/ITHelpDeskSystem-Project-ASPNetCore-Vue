@@ -7,7 +7,6 @@ public static class DbSeeder
 {
     public static void Initialize(HelpDeskContext context)
     {
-        // Check if data already exists (safely)
         try
         {
             if (context.Users.Any())

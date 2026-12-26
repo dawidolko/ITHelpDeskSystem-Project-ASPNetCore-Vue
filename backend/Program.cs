@@ -146,7 +146,6 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Health check endpoint for Docker
 app.MapGet("/api/health", () => Results.Ok(new { status = "healthy", timestamp = DateTime.UtcNow }))
     .WithName("HealthCheck")
     .WithTags("Health")
@@ -160,7 +159,6 @@ using (var scope = app.Services.CreateScope())
     var context = services.GetRequiredService<HelpDeskContext>();
     var logger = services.GetRequiredService<ILogger<Program>>();
     
-    // Retry logic for database connection
     var maxRetries = 15;
     var retryCount = 0;
     var retryDelay = TimeSpan.FromSeconds(5);
@@ -171,11 +169,9 @@ using (var scope = app.Services.CreateScope())
         {
             logger.LogInformation("Attempting to connect to database and run migrations... (attempt {Count}/{Max})", retryCount + 1, maxRetries);
             
-            // Apply pending migrations (creates database and all tables)
             context.Database.Migrate();
             logger.LogInformation("Database migrations applied successfully.");
             
-            // Seed the database with initial data
             DbSeeder.Initialize(context);
             logger.LogInformation("Database seeding completed successfully.");
             break;

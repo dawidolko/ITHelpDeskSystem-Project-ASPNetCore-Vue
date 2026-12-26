@@ -47,7 +47,6 @@ const pageNumbers = computed(() => {
   <div
     v-if="totalPages > 1"
     class="flex items-center justify-center gap-2 py-8">
-    <!-- Previous Button -->
     <button
       @click="goToPage(currentPage - 1)"
       :disabled="!hasPrevious"
@@ -60,7 +59,6 @@ const pageNumbers = computed(() => {
       Previous
     </button>
 
-    <!-- Page Numbers -->
     <div class="flex gap-2">
       <button
         v-if="pageNumbers[0] > 1"
@@ -100,7 +98,6 @@ const pageNumbers = computed(() => {
       </button>
     </div>
 
-    <!-- Next Button -->
     <button
       @click="goToPage(currentPage + 1)"
       :disabled="!hasNext"

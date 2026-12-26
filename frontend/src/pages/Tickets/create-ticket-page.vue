@@ -129,7 +129,6 @@ const cancel = () => {
             </p>
           </div>
 
-          <!-- Category and Priority -->
           <div class="grid gap-6 md:grid-cols-2">
             <!-- Category -->
             <div class="rounded-lg border border-zinc-800 bg-zinc-900 p-6">
